@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscar Pokémon</title>
+</head>
+<body>
+
+  <h1>Buscar Pokémon</h1>
+
+  <input type="text" id="pokemonInput" placeholder="Digite o nome do Pokémon">
+  <button onclick="buscarPokemon()">Buscar</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    async function buscarPokemon() {
+      const nome = document.getElementById("pokemonInput").value.toLowerCase();
+      const url = `https://pokeapi.co/api/v2/pokemon/${nome}`;
+
+      try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+          throw new Error("Pokémon não encontrado");
+        }
+
+        const data = await response.json();
+
+        // Nome
+        const nomePokemon = data.name;
+
+        // Tipos
+        const tipos = data.types.map(t => t.type.name).join(", ");
+
+        // Imagem
+        const imagem = data.sprites.front_default;
+
+        // Exibir resultado
+        document.getElementById("resultado").innerHTML = `
+          <h2>${nomePokemon}</h2>
+          <p><strong>Tipo:</strong> ${tipos}</p>
+          <img src="${imagem}" alt="${nomePokemon}">
+        `;
+
+      } catch (error) {
+        document.getElementById("resultado").innerHTML = `
+          <p style="color:red;">Erro: ${error.message}</p>
+        `;
+      }
+    }
+  </script>
+
+</body>
+</html>
